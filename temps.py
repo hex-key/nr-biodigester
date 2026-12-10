@@ -10,7 +10,8 @@ from matplotlib.dates import DateFormatter
 import matplotlib.pyplot as plt
 
 LED_PIN = 5 #gpio5
-LED_CUTOFF = 23
+LED_CUTOFF = 34
+TOGGLE_PIN = 3
 
 import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BCM)
@@ -107,9 +108,22 @@ def update(frame):
     if min_temp < LED_CUTOFF:
         GPIO.output(LED_PIN, GPIO.HIGH)
         print("min temp too low: ", min_temp)
+    elif max_temp > 36:
+        GPIO.output(LED_PIN, GPIO.HIGH)
     else:
         print("min temp high: ", min_temp)
         GPIO.output(LED_PIN, GPIO.LOW)
+
+    #Turn on the Solenoid
+    if min_temp < LED_CUTOFF:
+        GPIO.output(TOGGLE_PIN, GPIO.HIGH)
+        print("min temp too low: ", min_temp)
+    elif max_temp > 36:
+        GPIO.output(LED_PIN, GPIO.HIGH)
+    else:
+        print("min temp high: ", min_temp)
+        GPIO.output(TOGGLE_PIN, GPIO.LOW)
+    
 
     # Update line data
     for idx, line in enumerate(lines):
